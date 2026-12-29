@@ -60,7 +60,7 @@ export async function pilot({ client, wallets, approve, say = () => {}, every = 
       by = { status: error.status ?? null, reason: error.description ?? error.message };
     }
     refusals.push({ rule, ...who, cents, refused: Boolean(by), ...by });
-    say(`${rule}: one more payment of ${cents} cents, ${by ? `refused (${by.status}: ${by.reason})` : "WENT THROUGH"}`);
+    say(`${rule}: ${cents} cent more, ${by ? `refused (${by.status}: ${by.reason})` : "WENT THROUGH"}`);
   }
 
   const standing = {};
