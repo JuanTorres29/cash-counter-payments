@@ -15,6 +15,12 @@ try {
   const paid = result.payments.filter((p) => p.arrived).reduce((sum, p) => sum + p.cents, 0);
   const all = { day: new Date().toISOString().slice(0, 10), summary: { ...summary(result), paid }, books: await world.books?.(paid), ...result };
   console.log(all.summary, JSON.stringify(all.books ?? "no books in the rehearsal"));
+  const { payments, arrived, exact, limitsUsedToTheCent } = all.summary;
+  const agree = !all.books || (all.books.a.owed === paid && all.books.b.owed === -paid);
+  if (arrived !== payments || exact !== payments || !result.refusals.every((r) => r.refused) || !limitsUsedToTheCent || !agree) {
+    console.error("Something did not go as the rules say");
+    process.exitCode = 1;
+  }
   if (asked.result) writeFileSync(asked.result, `${JSON.stringify(all, null, 2)}\n`);
 } finally {
   world.close?.();

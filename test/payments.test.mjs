@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { approval, arrived, prepare, proof, renew, same, send, sent, spent } from "../payments.mjs";
-import { COUNTERS, pilot, summary } from "../pilot.mjs";
+import { COUNTERS, cap, pilot, plan, summary } from "../pilot.mjs";
 import { period, rehearsal } from "../rehearsal.mjs";
 import { PAYERS } from "../rules.mjs";
 
@@ -53,10 +53,15 @@ test("the periods follow the calendar", () => {
   assert.equal(period("R5/2027-01-01T00:00:00Z/PT120S", new Date("2027-01-01T00:04:00Z")), 2);
 });
 
+test("each payer approves in advance what its rules cost, to the cent", () => {
+  assert.equal(plan.length, 12);
+  assert.deepEqual(PAYERS.map(cap), [160, 6400 + 8 + 8, 6400 + 8 + 24, 6400 + 8 + 10]);
+});
+
 test("the whole pilot, in memory", async () => {
   const world = rehearsal(names);
   const result = await pilot({ ...world, every: 2 });
-  const { rules, payments, arrived: came, exact, refused, withinLimits } = summary(result);
-  assert.deepEqual({ rules, payments, came, exact, refused, withinLimits }, { rules: 12, payments: 26, came: 26, exact: 26, refused: "5 of 5", withinLimits: true });
-  assert.deepEqual(result.used.fund, { limit: 7000, spent: 6465 + 9 + 25 });
+  const { rules, payments, arrived: came, exact, refused, limitsUsedToTheCent, services } = summary(result);
+  assert.deepEqual({ rules, payments, came, exact, refused, limitsUsedToTheCent }, { rules: 12, payments: 48, came: 48, exact: 48, refused: "5 of 5", limitsUsedToTheCent: true });
+  assert.deepEqual(services, { paid: 10, received: 12 });
 });
