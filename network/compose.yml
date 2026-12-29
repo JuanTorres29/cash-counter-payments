@@ -1,0 +1,105 @@
+# Two banks that run Rafiki, the Interledger Foundation's open software, and the pilot between them.
+# The money is play money. Every password here is made up, and works only inside this network.
+name: cash-counter
+
+x-both: &both
+  NODE_ENV: development
+  LOG_LEVEL: warn
+  OPERATOR_TENANT_ID: 6a1f0b52-3c0e-4a57-9d6b-7f2f5a1c9e10
+  ADMIN_API_SECRET: made-up-for-the-pilot
+
+x-backend: &backend
+  image: ghcr.io/interledger/rafiki-backend:v2.4.2-beta
+  restart: always
+  depends_on: &stores
+    database: { condition: service_healthy }
+    redis: { condition: service_healthy }
+
+x-backend-settings: &backend-settings
+  <<: *both
+  USE_TIGERBEETLE: "false"
+  STREAM_SECRET: bWFkZSB1cCwgYW5kIG9ubHkgZm9yIHRoaXMgcGlsb3Q=
+
+x-auth: &auth
+  image: ghcr.io/interledger/rafiki-auth:v2.4.2-beta
+  restart: always
+  depends_on: *stores
+
+x-auth-settings: &auth-settings
+  <<: *both
+  IDENTITY_SERVER_URL: http://pilot:8888/consent
+  IDENTITY_SERVER_SECRET: &consent made-up-for-the-consent-page
+  COOKIE_KEY: 6d6164652075702c20616e64206f6e6c7920666f7220746869732070696c6f74
+
+services:
+  database:
+    image: postgres:16
+    environment: { POSTGRES_PASSWORD: made-up }
+    volumes: ["./databases.sql:/docker-entrypoint-initdb.d/databases.sql:ro"]
+    healthcheck: { test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres"], interval: 2s, retries: 60 }
+
+  redis:
+    image: redis:7
+    healthcheck: { test: ["CMD", "redis-cli", "ping"], interval: 2s, retries: 60 }
+
+  # Bank A has the accounts of the customer and of those who may pay for her: her bank, the fund and the state.
+  a-backend:
+    <<: *backend
+    environment:
+      <<: *backend-settings
+      INSTANCE_NAME: Bank A
+      KEY_ID: bank-a
+      ILP_ADDRESS: test.bank-a
+      ILP_CONNECTOR_URL: http://a-backend:3002
+      OPEN_PAYMENTS_URL: https://a-backend:3003
+      WALLET_ADDRESS_URL: https://a-backend:3003/.well-known/pay
+      AUTH_SERVER_GRANT_URL: http://a-auth:3006
+      AUTH_SERVER_INTROSPECTION_URL: http://a-auth:3007
+      AUTH_SERVICE_API_URL: http://a-auth:3011
+      DATABASE_URL: postgresql://a_backend:a_backend@database/a_backend
+      REDIS_URL: redis://redis:6379/0
+      WEBHOOK_URL: http://pilot:8888/a
+
+  a-auth:
+    <<: *auth
+    environment:
+      <<: *auth-settings
+      AUTH_SERVER_URL: http://a-auth:3006
+      AUTH_DATABASE_URL: postgresql://a_auth:a_auth@database/a_auth
+      REDIS_URL: redis://redis:6379/1
+
+  # Bank B has the accounts of the three shops.
+  b-backend:
+    <<: *backend
+    environment:
+      <<: *backend-settings
+      INSTANCE_NAME: Bank B
+      KEY_ID: bank-b
+      ILP_ADDRESS: test.bank-b
+      ILP_CONNECTOR_URL: http://b-backend:3002
+      OPEN_PAYMENTS_URL: https://b-backend:3003
+      WALLET_ADDRESS_URL: https://b-backend:3003/.well-known/pay
+      AUTH_SERVER_GRANT_URL: http://b-auth:3006
+      AUTH_SERVER_INTROSPECTION_URL: http://b-auth:3007
+      AUTH_SERVICE_API_URL: http://b-auth:3011
+      DATABASE_URL: postgresql://b_backend:b_backend@database/b_backend
+      REDIS_URL: redis://redis:6379/2
+      WEBHOOK_URL: http://pilot:8888/b
+
+  b-auth:
+    <<: *auth
+    environment:
+      <<: *auth-settings
+      AUTH_SERVER_URL: http://b-auth:3006
+      AUTH_DATABASE_URL: postgresql://b_auth:b_auth@database/b_auth
+      REDIS_URL: redis://redis:6379/3
+
+  pilot:
+    image: node:24-alpine
+    working_dir: /flows
+    volumes: ["..:/flows"]
+    environment:
+      <<: *both
+      IDENTITY_SERVER_SECRET: *consent
+    command: sh -c "npm ci --no-audit --no-fund && node run.mjs --network --result result.json"
+    depends_on: [a-backend, a-auth, b-backend, b-auth]

@@ -1,0 +1,11 @@
+{
+  "name": "cash-counter-payments",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@interledger/open-payments": "7.4.1"
+  }
+}

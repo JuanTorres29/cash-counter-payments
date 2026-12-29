@@ -1,0 +1,30 @@
+name: pilot
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: npm ci && npm test
+      - run: docker compose -f network/compose.yml pull --quiet
+      - run: docker compose -f network/compose.yml up --exit-code-from pilot --attach pilot
+      - if: always()
+        run: docker compose -f network/compose.yml logs --no-color > logs.txt
+      - if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: result
+          path: |
+            result.json
+            logs.txt
