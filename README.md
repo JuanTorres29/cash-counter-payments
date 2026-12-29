@@ -6,14 +6,24 @@ Four can pay for the service: the customer, the customer's bank, a fund of all b
 
 Every withdrawal starts with a payment for the cash, which the customer approves at the counter. The service is a separate payment. When the customer pays for it, the charge is in the same approval. The bank, the fund and the state approve it in advance, up to a monthly limit.
 
-## What the pilot checks
+## What happened
 
-1. Each rule runs once, at a quiet, a middle or a busy counter, and the shop receives the exact amount.
-2. A payment over the monthly limit does not go through.
-3. When a new period starts, the limit is available again without a new approval.
-4. At the end, the two banks agree on what one owes the other.
+I ran the pilot on December 29, 2026. Each rule ran once, at a quiet, a middle or a busy counter, and every check passed. The numbers are in [result.json](result.json).
 
-It does not check that the cash changed hands or how quiet a counter really is, because Open Payments has no way to say it. The prices in [rules.mjs](rules.mjs) are examples.
+| What was checked | Result |
+| --- | --- |
+| The shops receive the exact amount | 48 of 48 payments |
+| Once a limit is used up, one more cent does not go through | Refused in all 5 tries |
+| When a new period starts, the limit is available again without a new approval | Yes, with a period of two minutes |
+| The two banks agree on what one owes the other | $438.00 in both books |
+
+The pilot also showed how to write the limit. Before a payment, Rafiki quotes up to 1% more than the amount, rounded up to a cent, and later gives back what it did not use. The quote for an 8-cent service is 9 cents. A limit can count what the payer spends or what the shop receives, and the extra cent only uses up the first kind. With a limit of 96 cents, the first kind paid for 10 services and the second for 12. For that reason the bank, the fund and the state approve what the shops receive here.
+
+## What it does not show
+
+- Whether the cash changed hands, or how quiet a counter really is. Open Payments has no place for either.
+- How long a payment takes on a real network. Each one took less than a second, with both banks on one computer.
+- How much to pay a shop. The prices in [rules.mjs](rules.mjs) are examples.
 
 ## Run it
 
@@ -24,7 +34,7 @@ node run.mjs                                                      a rehearsal, w
 docker compose -f network/compose.yml up --exit-code-from pilot   two banks, and what happened in result.json
 ```
 
-The last one needs Docker and nothing else: no account, no keys and no real money.
+The last one needs Docker, and it takes about four minutes. It uses no account, no keys and no real money.
 
 | File | What it has |
 | --- | --- |

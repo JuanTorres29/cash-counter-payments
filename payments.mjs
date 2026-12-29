@@ -34,9 +34,10 @@ export function landing(port, seconds) {
 
 /**
  * The account holder approves payments up to a limit, once or for every period of an interval.
+ * The limit counts what leaves the account ("paid") or what the shops get ("received").
  * `approve` receives the page of the wallet where the account holder says yes.
  */
-export async function approval({ client, from, limit, interval, approve, port = 3390, seconds = 120 }) {
+export async function approval({ client, from, limit, counts = "paid", interval, approve, port = 3390, seconds = 120 }) {
   const back = landing(port, seconds);
   try {
     const nonce = randomUUID();
@@ -50,7 +51,7 @@ export async function approval({ client, from, limit, interval, approve, port = 
               identifier: from.id,
               type: "outgoing-payment",
               actions: ["create", "read", "list"],
-              limits: { debitAmount: amount(from, limit), ...(interval ? { interval } : {}) },
+              limits: { [counts === "received" ? "receiveAmount" : "debitAmount"]: amount(from, limit), ...(interval ? { interval } : {}) },
             },
           ],
         },
@@ -68,7 +69,7 @@ export async function approval({ client, from, limit, interval, approve, port = 
     await pause(asked + (pending.continue.wait ?? 0) * 1000 + 200 - Date.now());
     const grant = await client.grant.continue({ url: pending.continue.uri, accessToken: pending.continue.access_token.value }, { interact_ref: said.reference });
     if (!isFinalizedGrantWithAccessToken(grant)) throw new Error("The approval was not finished");
-    return { from, limit, interval, token: grant.access_token.value, manage: grant.access_token.manage };
+    return { from, limit, counts, interval, token: grant.access_token.value, manage: grant.access_token.manage };
   } finally {
     back.close();
   }
@@ -124,8 +125,8 @@ export async function sent({ client, outgoing }, approved) {
   return Number(now.sentAmount.value);
 }
 
-/** What has been spent of an approval in the current period. */
+/** What has been used of an approval in the current period. */
 export const spent = async (client, approved) => {
   const s = await client.outgoingPayment.getGrantSpentAmounts({ url: approved.from.resourceServer, accessToken: approved.token });
-  return Number(s.spentDebitAmount?.value ?? 0);
+  return Number((approved.counts === "received" ? s.spentReceiveAmount : s.spentDebitAmount)?.value ?? 0);
 };

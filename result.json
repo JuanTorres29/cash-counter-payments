@@ -1,0 +1,729 @@
+{
+  "day": "2026-12-29",
+  "summary": {
+    "rules": 12,
+    "payments": 48,
+    "arrived": 48,
+    "exact": 48,
+    "refused": "5 of 5",
+    "limitsUsedToTheCent": true,
+    "services": {
+      "paid": 10,
+      "received": 12
+    },
+    "medianSeconds": 0.311,
+    "longestSeconds": 0.824,
+    "paid": 43800
+  },
+  "books": {
+    "a": {
+      "accounts": {
+        "customer": -24178,
+        "bank": -6416,
+        "fund": -6788,
+        "state": -6418
+      },
+      "owed": 43800
+    },
+    "b": {
+      "accounts": {
+        "quiet": 14620,
+        "middle": 14428,
+        "busy": 14752,
+        "app": 0
+      },
+      "owed": -43800
+    }
+  },
+  "counters": {
+    "quiet": 300,
+    "middle": 713,
+    "busy": 1400
+  },
+  "rules": [
+    {
+      "rule": "customer, flat",
+      "counter": "quiet",
+      "operations": 300,
+      "approvedAtTheCounter": 2030,
+      "aMonth": 2400
+    },
+    {
+      "rule": "customer, rising",
+      "counter": "middle",
+      "operations": 713,
+      "approvedAtTheCounter": 2032,
+      "aMonth": 7130
+    },
+    {
+      "rule": "customer, open",
+      "counter": "busy",
+      "operations": 1400,
+      "approvedAtTheCounter": 2021,
+      "aMonth": 160
+    },
+    {
+      "rule": "bank, flat",
+      "counter": "middle",
+      "operations": 713,
+      "approvedAtTheCounter": 2021,
+      "aMonth": 5704
+    },
+    {
+      "rule": "bank, rising",
+      "counter": "busy",
+      "operations": 1400,
+      "approvedAtTheCounter": 2021,
+      "aMonth": 11200
+    },
+    {
+      "rule": "bank, open",
+      "counter": "quiet",
+      "operations": 300,
+      "approvedAtTheCounter": 2021,
+      "aMonth": 6400
+    },
+    {
+      "rule": "fund, flat",
+      "counter": "busy",
+      "operations": 1400,
+      "approvedAtTheCounter": 2021,
+      "aMonth": 11200
+    },
+    {
+      "rule": "fund, rising",
+      "counter": "quiet",
+      "operations": 300,
+      "approvedAtTheCounter": 2021,
+      "aMonth": 7200
+    },
+    {
+      "rule": "fund, open",
+      "counter": "middle",
+      "operations": 713,
+      "approvedAtTheCounter": 2021,
+      "aMonth": 6400
+    },
+    {
+      "rule": "state, flat",
+      "counter": "quiet",
+      "operations": 300,
+      "approvedAtTheCounter": 2021,
+      "aMonth": 2400
+    },
+    {
+      "rule": "state, rising",
+      "counter": "middle",
+      "operations": 713,
+      "approvedAtTheCounter": 2021,
+      "aMonth": 7130
+    },
+    {
+      "rule": "state, open",
+      "counter": "busy",
+      "operations": 1400,
+      "approvedAtTheCounter": 2021,
+      "aMonth": 6400
+    }
+  ],
+  "payments": [
+    {
+      "rule": "customer, flat",
+      "what": "cash",
+      "from": "customer",
+      "to": "quiet",
+      "cents": 2000,
+      "quoted": 2021,
+      "sent": 2000,
+      "seconds": 0.605,
+      "arrived": true
+    },
+    {
+      "rule": "customer, flat",
+      "what": "service",
+      "from": "customer",
+      "to": "quiet",
+      "cents": 8,
+      "quoted": 9,
+      "sent": 8,
+      "seconds": 0.313,
+      "arrived": true
+    },
+    {
+      "rule": "customer, rising",
+      "what": "cash",
+      "from": "customer",
+      "to": "middle",
+      "cents": 2000,
+      "quoted": 2021,
+      "sent": 2000,
+      "seconds": 0.324,
+      "arrived": true
+    },
+    {
+      "rule": "customer, rising",
+      "what": "service",
+      "from": "customer",
+      "to": "middle",
+      "cents": 10,
+      "quoted": 11,
+      "sent": 10,
+      "seconds": 0.311,
+      "arrived": true
+    },
+    {
+      "rule": "customer, open",
+      "what": "cash",
+      "from": "customer",
+      "to": "busy",
+      "cents": 2000,
+      "quoted": 2021,
+      "sent": 2000,
+      "seconds": 0.322,
+      "arrived": true
+    },
+    {
+      "rule": "customer, open",
+      "what": "month",
+      "from": "customer",
+      "to": "busy",
+      "cents": 160,
+      "quoted": 162,
+      "sent": 160,
+      "seconds": 0.329,
+      "arrived": true
+    },
+    {
+      "rule": "bank, flat",
+      "what": "cash",
+      "from": "customer",
+      "to": "middle",
+      "cents": 2000,
+      "quoted": 2021,
+      "sent": 2000,
+      "seconds": 0.327,
+      "arrived": true
+    },
+    {
+      "rule": "bank, flat",
+      "what": "service",
+      "from": "bank",
+      "to": "middle",
+      "cents": 8,
+      "quoted": 9,
+      "sent": 8,
+      "seconds": 0.319,
+      "arrived": true
+    },
+    {
+      "rule": "bank, rising",
+      "what": "cash",
+      "from": "customer",
+      "to": "busy",
+      "cents": 2000,
+      "quoted": 2021,
+      "sent": 2000,
+      "seconds": 0.318,
+      "arrived": true
+    },
+    {
+      "rule": "bank, rising",
+      "what": "service",
+      "from": "bank",
+      "to": "busy",
+      "cents": 8,
+      "quoted": 9,
+      "sent": 8,
+      "seconds": 0.306,
+      "arrived": true
+    },
+    {
+      "rule": "bank, open",
+      "what": "cash",
+      "from": "customer",
+      "to": "quiet",
+      "cents": 2000,
+      "quoted": 2021,
+      "sent": 2000,
+      "seconds": 0.321,
+      "arrived": true
+    },
+    {
+      "rule": "bank, open",
+      "what": "month",
+      "from": "bank",
+      "to": "quiet",
+      "cents": 6400,
+      "quoted": 6465,
+      "sent": 6400,
+      "seconds": 0.309,
+      "arrived": true
+    },
+    {
+      "rule": "fund, flat",
+      "what": "cash",
+      "from": "customer",
+      "to": "busy",
+      "cents": 2000,
+      "quoted": 2021,
+      "sent": 2000,
+      "seconds": 0.318,
+      "arrived": true
+    },
+    {
+      "rule": "fund, flat",
+      "what": "service",
+      "from": "fund",
+      "to": "busy",
+      "cents": 8,
+      "quoted": 9,
+      "sent": 8,
+      "seconds": 0.323,
+      "arrived": true
+    },
+    {
+      "rule": "fund, rising",
+      "what": "cash",
+      "from": "customer",
+      "to": "quiet",
+      "cents": 2000,
+      "quoted": 2021,
+      "sent": 2000,
+      "seconds": 0.312,
+      "arrived": true
+    },
+    {
+      "rule": "fund, rising",
+      "what": "service",
+      "from": "fund",
+      "to": "quiet",
+      "cents": 24,
+      "quoted": 25,
+      "sent": 24,
+      "seconds": 0.581,
+      "arrived": true
+    },
+    {
+      "rule": "fund, open",
+      "what": "cash",
+      "from": "customer",
+      "to": "middle",
+      "cents": 2000,
+      "quoted": 2021,
+      "sent": 2000,
+      "seconds": 0.309,
+      "arrived": true
+    },
+    {
+      "rule": "fund, open",
+      "what": "month",
+      "from": "fund",
+      "to": "middle",
+      "cents": 6400,
+      "quoted": 6465,
+      "sent": 6400,
+      "seconds": 0.307,
+      "arrived": true
+    },
+    {
+      "rule": "state, flat",
+      "what": "cash",
+      "from": "customer",
+      "to": "quiet",
+      "cents": 2000,
+      "quoted": 2021,
+      "sent": 2000,
+      "seconds": 0.312,
+      "arrived": true
+    },
+    {
+      "rule": "state, flat",
+      "what": "service",
+      "from": "state",
+      "to": "quiet",
+      "cents": 8,
+      "quoted": 9,
+      "sent": 8,
+      "seconds": 0.311,
+      "arrived": true
+    },
+    {
+      "rule": "state, rising",
+      "what": "cash",
+      "from": "customer",
+      "to": "middle",
+      "cents": 2000,
+      "quoted": 2021,
+      "sent": 2000,
+      "seconds": 0.332,
+      "arrived": true
+    },
+    {
+      "rule": "state, rising",
+      "what": "service",
+      "from": "state",
+      "to": "middle",
+      "cents": 10,
+      "quoted": 11,
+      "sent": 10,
+      "seconds": 0.303,
+      "arrived": true
+    },
+    {
+      "rule": "state, open",
+      "what": "cash",
+      "from": "customer",
+      "to": "busy",
+      "cents": 2000,
+      "quoted": 2021,
+      "sent": 2000,
+      "seconds": 0.304,
+      "arrived": true
+    },
+    {
+      "rule": "state, open",
+      "what": "month",
+      "from": "state",
+      "to": "busy",
+      "cents": 6400,
+      "quoted": 6465,
+      "sent": 6400,
+      "seconds": 0.304,
+      "arrived": true
+    },
+    {
+      "rule": "renewal",
+      "what": "first period",
+      "from": "fund",
+      "to": "quiet",
+      "cents": 90,
+      "quoted": 91,
+      "sent": 90,
+      "seconds": 0.304,
+      "arrived": true
+    },
+    {
+      "rule": "renewal",
+      "what": "next period",
+      "from": "fund",
+      "to": "quiet",
+      "cents": 90,
+      "quoted": 91,
+      "sent": 90,
+      "seconds": 0.58,
+      "arrived": true
+    },
+    {
+      "rule": "limit by what is paid",
+      "what": "service",
+      "from": "fund",
+      "to": "busy",
+      "cents": 8,
+      "quoted": 9,
+      "sent": 8,
+      "seconds": 0.324,
+      "arrived": true
+    },
+    {
+      "rule": "limit by what is paid",
+      "what": "service",
+      "from": "fund",
+      "to": "busy",
+      "cents": 8,
+      "quoted": 9,
+      "sent": 8,
+      "seconds": 0.301,
+      "arrived": true
+    },
+    {
+      "rule": "limit by what is paid",
+      "what": "service",
+      "from": "fund",
+      "to": "busy",
+      "cents": 8,
+      "quoted": 9,
+      "sent": 8,
+      "seconds": 0.451,
+      "arrived": true
+    },
+    {
+      "rule": "limit by what is paid",
+      "what": "service",
+      "from": "fund",
+      "to": "busy",
+      "cents": 8,
+      "quoted": 9,
+      "sent": 8,
+      "seconds": 0.31,
+      "arrived": true
+    },
+    {
+      "rule": "limit by what is paid",
+      "what": "service",
+      "from": "fund",
+      "to": "busy",
+      "cents": 8,
+      "quoted": 9,
+      "sent": 8,
+      "seconds": 0.31,
+      "arrived": true
+    },
+    {
+      "rule": "limit by what is paid",
+      "what": "service",
+      "from": "fund",
+      "to": "busy",
+      "cents": 8,
+      "quoted": 9,
+      "sent": 8,
+      "seconds": 0.3,
+      "arrived": true
+    },
+    {
+      "rule": "limit by what is paid",
+      "what": "service",
+      "from": "fund",
+      "to": "busy",
+      "cents": 8,
+      "quoted": 9,
+      "sent": 8,
+      "seconds": 0.306,
+      "arrived": true
+    },
+    {
+      "rule": "limit by what is paid",
+      "what": "service",
+      "from": "fund",
+      "to": "busy",
+      "cents": 8,
+      "quoted": 9,
+      "sent": 8,
+      "seconds": 0.318,
+      "arrived": true
+    },
+    {
+      "rule": "limit by what is paid",
+      "what": "service",
+      "from": "fund",
+      "to": "busy",
+      "cents": 8,
+      "quoted": 9,
+      "sent": 8,
+      "seconds": 0.824,
+      "arrived": true
+    },
+    {
+      "rule": "limit by what is paid",
+      "what": "service",
+      "from": "fund",
+      "to": "busy",
+      "cents": 8,
+      "quoted": 9,
+      "sent": 8,
+      "seconds": 0.294,
+      "arrived": true
+    },
+    {
+      "rule": "limit by what is received",
+      "what": "service",
+      "from": "fund",
+      "to": "busy",
+      "cents": 8,
+      "quoted": 9,
+      "sent": 8,
+      "seconds": 0.304,
+      "arrived": true
+    },
+    {
+      "rule": "limit by what is received",
+      "what": "service",
+      "from": "fund",
+      "to": "busy",
+      "cents": 8,
+      "quoted": 9,
+      "sent": 8,
+      "seconds": 0.303,
+      "arrived": true
+    },
+    {
+      "rule": "limit by what is received",
+      "what": "service",
+      "from": "fund",
+      "to": "busy",
+      "cents": 8,
+      "quoted": 9,
+      "sent": 8,
+      "seconds": 0.308,
+      "arrived": true
+    },
+    {
+      "rule": "limit by what is received",
+      "what": "service",
+      "from": "fund",
+      "to": "busy",
+      "cents": 8,
+      "quoted": 9,
+      "sent": 8,
+      "seconds": 0.308,
+      "arrived": true
+    },
+    {
+      "rule": "limit by what is received",
+      "what": "service",
+      "from": "fund",
+      "to": "busy",
+      "cents": 8,
+      "quoted": 9,
+      "sent": 8,
+      "seconds": 0.311,
+      "arrived": true
+    },
+    {
+      "rule": "limit by what is received",
+      "what": "service",
+      "from": "fund",
+      "to": "busy",
+      "cents": 8,
+      "quoted": 9,
+      "sent": 8,
+      "seconds": 0.301,
+      "arrived": true
+    },
+    {
+      "rule": "limit by what is received",
+      "what": "service",
+      "from": "fund",
+      "to": "busy",
+      "cents": 8,
+      "quoted": 9,
+      "sent": 8,
+      "seconds": 0.309,
+      "arrived": true
+    },
+    {
+      "rule": "limit by what is received",
+      "what": "service",
+      "from": "fund",
+      "to": "busy",
+      "cents": 8,
+      "quoted": 9,
+      "sent": 8,
+      "seconds": 0.301,
+      "arrived": true
+    },
+    {
+      "rule": "limit by what is received",
+      "what": "service",
+      "from": "fund",
+      "to": "busy",
+      "cents": 8,
+      "quoted": 9,
+      "sent": 8,
+      "seconds": 0.305,
+      "arrived": true
+    },
+    {
+      "rule": "limit by what is received",
+      "what": "service",
+      "from": "fund",
+      "to": "busy",
+      "cents": 8,
+      "quoted": 9,
+      "sent": 8,
+      "seconds": 0.298,
+      "arrived": true
+    },
+    {
+      "rule": "limit by what is received",
+      "what": "service",
+      "from": "fund",
+      "to": "busy",
+      "cents": 8,
+      "quoted": 9,
+      "sent": 8,
+      "seconds": 0.297,
+      "arrived": true
+    },
+    {
+      "rule": "limit by what is received",
+      "what": "service",
+      "from": "fund",
+      "to": "busy",
+      "cents": 8,
+      "quoted": 9,
+      "sent": 8,
+      "seconds": 0.467,
+      "arrived": true
+    }
+  ],
+  "refusals": [
+    {
+      "rule": "customer",
+      "from": "customer",
+      "to": "quiet",
+      "cents": 1,
+      "refused": true,
+      "status": 403,
+      "reason": "unauthorized"
+    },
+    {
+      "rule": "bank",
+      "from": "bank",
+      "to": "quiet",
+      "cents": 1,
+      "refused": true,
+      "status": 403,
+      "reason": "unauthorized"
+    },
+    {
+      "rule": "fund",
+      "from": "fund",
+      "to": "quiet",
+      "cents": 1,
+      "refused": true,
+      "status": 403,
+      "reason": "unauthorized"
+    },
+    {
+      "rule": "state",
+      "from": "state",
+      "to": "quiet",
+      "cents": 1,
+      "refused": true,
+      "status": 403,
+      "reason": "unauthorized"
+    },
+    {
+      "rule": "renewal",
+      "from": "fund",
+      "to": "quiet",
+      "cents": 1,
+      "refused": true,
+      "status": 403,
+      "reason": "unauthorized"
+    }
+  ],
+  "used": {
+    "customer": {
+      "limit": 160,
+      "spent": 160
+    },
+    "bank": {
+      "limit": 6416,
+      "spent": 6416
+    },
+    "fund": {
+      "limit": 6432,
+      "spent": 6432
+    },
+    "state": {
+      "limit": 6418,
+      "spent": 6418
+    }
+  },
+  "services": {
+    "paid": 10,
+    "received": 12
+  },
+  "every": 120
+}

@@ -1,6 +1,6 @@
 // Wallets in memory, with the same calls as the real ones, to rehearse the pilot without an account.
 // They keep the rules that the pilot depends on: a payment needs an approval, an approval has a limit for each period,
-// and a quote asks for up to 1% more than the payment, rounded up to a cent, which counts toward the limit.
+// and a quote asks for up to 1% more than the payment, rounded up to a cent. If the limit counts what is paid, that is what it uses.
 import { randomUUID } from "node:crypto";
 import { OpenPaymentsClientError } from "@interledger/open-payments";
 import { proof } from "./payments.mjs";
@@ -84,12 +84,12 @@ export function rehearsal(names, { answer = "yes", forge = false } = {}) {
         const grant = tokens.get(accessToken);
         if (grant?.type !== "outgoing-payment" || grant.identifier !== walletAddress) return no(403, "No access");
         const quote = quotes.get(quoteId);
-        const { debitAmount, interval } = grant.limits;
-        const now = interval ? period(interval) : 0;
-        const total = (grant.spent.get(now) ?? 0) + Number(quote.debitAmount.value);
-        if (total > Number(debitAmount.value)) return no(403, "Over the limit");
-        grant.spent.set(now, total);
         const bill = bills.get(quote.receiver);
+        const { debitAmount, receiveAmount, interval } = grant.limits;
+        const now = interval ? period(interval) : 0;
+        const total = (grant.spent.get(now) ?? 0) + Number((receiveAmount ? bill.incomingAmount : quote.debitAmount).value);
+        if (total > Number((receiveAmount ?? debitAmount).value)) return no(403, "Over the limit");
+        grant.spent.set(now, total);
         bill.receivedAmount = bill.incomingAmount;
         const payment = { id: `${home}/op/outgoing/${randomUUID()}`, failed: false, debitAmount: quote.debitAmount, sentAmount: bill.incomingAmount };
         sent.set(payment.id, payment);
@@ -98,7 +98,8 @@ export function rehearsal(names, { answer = "yes", forge = false } = {}) {
       get: async ({ url }) => ({ ...sent.get(url) }),
       async getGrantSpentAmounts({ accessToken }) {
         const grant = tokens.get(accessToken);
-        return { spentDebitAmount: cents(grant.spent.get(grant.limits.interval ? period(grant.limits.interval) : 0) ?? 0), spentReceiveAmount: null };
+        const used = cents(grant.spent.get(grant.limits.interval ? period(grant.limits.interval) : 0) ?? 0);
+        return grant.limits.receiveAmount ? { spentDebitAmount: null, spentReceiveAmount: used } : { spentDebitAmount: used, spentReceiveAmount: null };
       },
     },
   };
